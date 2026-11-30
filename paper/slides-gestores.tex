@@ -1,0 +1,337 @@
+% Deck em portugues para gestores de TI.
+% Build:  tectonic -X compile slides-gestores.tex
+% Reaproveita as figuras do artigo (figs/) para nao divergirem dele.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\definecolor{ink}{HTML}{14213D}
+\definecolor{accent}{HTML}{BC4749}
+\definecolor{mid}{HTML}{5A6B8C}
+\definecolor{soft}{HTML}{EDF2F7}
+\definecolor{good}{HTML}{2A6F4E}
+
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{frametitle}{\vspace{0.55em}\insertframetitle\par\vspace{-0.45em}%
+  {\color{ink!25}\rule{\textwidth}{0.6pt}}}
+\setbeamertemplate{footline}{%
+  \hspace{1.2em}{\tiny\color{mid}\insertframenumber}\hfill
+  {\tiny\color{mid!70}Oliveira (2026) · github.com/rfapo/no-universal-ai-dominance}\hspace{1.2em}\vspace{0.5em}}
+
+% numero grande
+\newcommand{\num}[2]{%
+  \begin{minipage}[t]{\linewidth}\centering
+  {\fontsize{30}{32}\selectfont\color{accent}\bfseries #1}\\[0.25em]
+  {\footnotesize\color{ink} #2}
+  \end{minipage}}
+% fonte no rodape do slide
+\newcommand{\fonte}[1]{\vfill{\scriptsize\color{mid} Fonte: #1}}
+\newcommand{\dest}[1]{{\color{accent}\textbf{#1}}}
+\newcommand{\sub}[1]{{\color{mid}\small #1}}
+
+\title{\textbf{Quem domina o mercado de IA?}}
+\subtitle{Depende do que você resolve contar --- e isso muda decisões de compra}
+\author{Rodrigo F. A. P. Oliveira}
+\institute{\small CESAR School}
+\date{\small Novembro de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vfill
+  {\footnotesize\color{mid} Baseado em \emph{No Universal AI Dominance} (2026).
+   Dados, código e testes abertos.}
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Três manchetes, três líderes, mesmo mercado}
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \column{0.31\textwidth}\centering
+      \num{77\%}{do tráfego web ia para o ChatGPT\\(abril de 2025)}
+    \column{0.31\textwidth}\centering
+      \num{69\%}{dos tokens em gateway vinham de modelos chineses abertos (set.\ 2026)}
+    \column{0.31\textwidth}\centering
+      \num{55\%}{do gasto corporativo com API era da Anthropic (2026)}
+  \end{columns}
+  \vspace{1.4em}
+  \begin{center}
+  \begin{minipage}{0.86\textwidth}\centering
+  \sub{As três estão corretas. Medem coisas diferentes.}\\[0.4em]
+  \dest{Se o líder muda com a métrica, ``participação de mercado'' não é um número só.}
+  \end{minipage}
+  \end{center}
+  \fonte{Liu et al.\ (Banco Mundial, 2025); OpenRouter (2026); Menlo Ventures, \emph{2026: The State of Enterprise AI}.}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{Por que isso é problema seu, e não do pesquisador}
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+      \textbf{Decisões que dependem disso}
+      \vspace{0.5em}
+      \begin{itemize}\setlength\itemsep{0.45em}
+        \item Escolha de fornecedor e negociação de contrato
+        \item Risco de \emph{lock-in} e custo de troca
+        \item Previsão de custo de inferência
+        \item Política de dados e jurisdição
+        \item Tese de ``padrão de mercado'' usada para justificar a escolha
+      \end{itemize}
+    \column{0.47\textwidth}
+      \vspace{1.2em}
+      \begin{minipage}{\linewidth}
+      \sub{O argumento mais comum em comitê de compras é}\\[0.4em]
+      \emph{``é o líder de mercado''.}\\[0.8em]
+      \dest{Pergunta a fazer: líder em qual unidade, em qual mercado, segundo qual fonte?}
+      \end{minipage}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Nove formas de medir, seis líderes diferentes}
+  \vspace{-0.4em}
+  \begin{center}\includegraphics[width=0.80\textwidth]{figs/fig_leader.pdf}\end{center}
+  \vspace{-0.5em}
+  \sub{Barras escuras: líder acima de 50\%. Só três das nove métricas.}
+  \fonte{Oliveira (2026), Tabela 3, a partir de nove fontes independentes.}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Nenhum fornecedor lidera em toda parte}
+  \vspace{-0.3em}
+  \begin{center}\includegraphics[width=0.86\textwidth]{figs/fig_heatmap.pdf}\end{center}
+  \vspace{-0.4em}
+  \sub{Dominância universal seria \emph{uma linha} escura de ponta a ponta. Não existe.}
+  \fonte{Oliveira (2026), Tabela 5.}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Mas o mercado \emph{é} concentrado}
+  \vspace{0.7em}
+  \begin{columns}[T]
+    \column{0.3\textwidth}\centering \num{6 de 9}{métricas com HHI acima de 1.800\\(faixa ``altamente concentrado'')}
+    \column{0.3\textwidth}\centering \num{2,5}{concorrentes efetivos em atenção do consumidor}
+    \column{0.3\textwidth}\centering \num{75--86\%}{de uma única empresa em aceleradores de IA}
+  \end{columns}
+  \vspace{1.2em}
+  \begin{center}\begin{minipage}{0.88\textwidth}\centering
+  \dest{Não há um dono único. Há vários donos, um por segmento.}\\[0.3em]
+  \sub{Ausência de líder universal não é sinônimo de mercado competitivo.}
+  \end{minipage}\end{center}
+  \fonte{Oliveira (2026), Tabela 3 e §5.13; estimativas de participação em aceleradores de analistas de mercado.}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{O número que mais afeta seu orçamento}
+  \vspace{0.7em}
+  \begin{columns}[T]
+    \column{0.44\textwidth}\centering
+      \num{7 a 8$\times$}{é quanto o token fechado custa a mais que o aberto}
+      \vspace{1.0em}
+
+      \num{US\$ 25 bi}{desperdício anual estimado por escolha de modelo}
+    \column{0.52\textwidth}
+      \vspace{0.6em}
+      \textbf{A armadilha de leitura}
+      \vspace{0.4em}
+      \sub{Modelos abertos chegaram a \dest{79\%} dos tokens em um gateway\dots\\
+      \dots mas a só \dest{23\%} do gasto na mesma plataforma.}
+      \vspace{0.9em}
+
+      \textbf{Por que os dois números são o mesmo fato}
+      \vspace{0.3em}
+      \sub{Participação de \emph{tokens} e participação de \emph{gasto} diferem exatamente
+      pelo tamanho da diferença de preço. Nenhuma das duas é ``participação de mercado''.}
+  \end{columns}
+  \fonte{Nagle \& Yue, \emph{The Latent Role of Open Models in the AI Economy} (2025), via MIT Sloan Ideas Made to Matter; Vercel AI Gateway (2026); Oliveira (2026), §5.5.}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}{Quem treina o modelo não é quem vende o token}
+  \vspace{0.4em}
+  \begin{columns}[c]
+    \column{0.46\textwidth}
+      \begin{center}\includegraphics[width=\linewidth]{figs/fig_serving.pdf}\end{center}
+    \column{0.5\textwidth}
+      \vspace{0.3em}
+      \begin{center}\small
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Os mesmos tokens & HHI & concorrentes \\
+        \midrule
+        por \textbf{família de modelo} & 3.225 & 3,1 \\
+        por \textbf{vendedor}          & 559   & 17,9 \\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+      \vspace{0.9em}
+      \sub{\dest{65\%} dos tokens de peso aberto são servidos por empresas que \emph{não} treinaram o modelo.
+      O maior vendedor tem \dest{12,9\%}.}
+      \vspace{0.7em}
+      \sub{\textbf{Implicação de compras:} a camada de \emph{serviço} é a mais competitiva do ecossistema.
+      É onde há poder de negociação.}
+  \end{columns}
+  \fonte{Oliveira (2026), §5.7, a partir de telemetria de um roteador público (2--8 de novembro de 2026).}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Mercado de desenvolvedor: nada é estável}
+  \vspace{-0.2em}
+  \begin{center}\includegraphics[width=0.66\textwidth]{figs/fig_panel.pdf}\end{center}
+  \vspace{-0.3em}
+  \begin{center}\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Em 13 meses & Consumo & Desenvolvedor \\
+    \midrule
+    Líderes diferentes & 1 & \dest{3} \\
+    Mercado que troca de mãos por mês & 2,9\% & \dest{19,4\%} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \sub{Padronizar hoje no líder de inferência é apostar num posto que mudou três vezes em um ano.}
+  \fonte{Oliveira (2026), §5.12, painel de 13 meses.}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+\begin{frame}{Modelos abertos estão alcançando --- e cada vez mais rápido}
+  \vspace{0.5em}
+  \begin{columns}[T]
+    \column{0.3\textwidth}\centering \num{$\sim$18 meses}{era da escala\\(2022--2024)}
+    \column{0.3\textwidth}\centering \num{$\sim$8,5 meses}{era do raciocínio\\(2024--2025)}
+    \column{0.3\textwidth}\centering \num{$\sim$5 meses}{era agêntica\\(2025--hoje)}
+  \end{columns}
+  \vspace{1.0em}
+  \begin{center}\begin{minipage}{0.9\textwidth}
+  \sub{\textbf{Mas cuidado com a régua.} Quando o teste passa a usar dados privados, a distância
+  medida \dest{dobra ou mais}: um índice saiu de 6 para 26 pontos de diferença só por mudar de
+  benchmark público para privado. E as suítes mudam a cada era, então a série não é uma taxa medida.}
+  \end{minipage}\end{center}
+  \fonte{SemiAnalysis, \emph{Are Open Models Catching Up?} (2026); Epoch AI (2026); Artificial Analysis (2026); Oliveira (2026), §5.7.}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Capacidade não é adoção}
+  \vspace{0.9em}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+      \sub{O laboratório com o \textbf{modelo mais bem ranqueado} em dois leaderboards comerciais tem:}
+      \vspace{0.8em}
+      \begin{center}
+      \num{6,3\%}{das requisições em gateway}
+      \end{center}
+      \vspace{0.6em}
+      \begin{center}
+      \num{2,8\%}{dos usuários ativos estimados}
+      \end{center}
+    \column{0.44\textwidth}
+      \vspace{0.6em}
+      \sub{E o modelo que \textbf{lidera em volume de tokens} aparece em \dest{23º} lugar no
+      ranking de capacidade.}
+      \vspace{1.2em}
+
+      \sub{Além disso, metade dos \emph{patches} que passam no teste automático seriam
+      \dest{rejeitados} por um mantenedor humano --- diferença de \dest{24,2 pontos}.}
+      \vspace{0.9em}
+
+      \dest{Leaderboard não é evidência de adoção, nem de utilidade em produção.}
+  \end{columns}
+  \fonte{Oliveira (2026), §5.11; METR, \emph{Many SWE-bench-Passing PRs Would Not Be Merged into Main} (2026).}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{Seus usuários não são cativos (os seus times, talvez sim)}
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \textbf{Consumidor}
+      \vspace{0.4em}
+
+      \num{1,49}{ferramentas de IA por pessoa}
+      \vspace{0.9em}
+
+      \sub{Participação bruta do líder: \dest{66,7\%}\\
+      Usuários realmente exclusivos: \dest{entre 17,6\% e 52,9\%}}
+      \vspace{0.5em}
+
+      \sub{A participação \emph{superestima} a dependência.}
+    \column{0.46\textwidth}
+      \textbf{Empresa}
+      \vspace{0.4em}
+
+      \num{1 modelo}{é o que a maioria das empresas de fato usa}
+      \vspace{0.9em}
+
+      \sub{Empresas concentram o uso em um modelo só, mesmo quando testam vários.}
+      \vspace{0.9em}
+
+      \dest{A dependência real está do lado corporativo, não do consumidor.}
+  \end{columns}
+  \fonte{Reuters Institute (2026); Demirer, Fradkin \& Tadelis, \emph{The Emerging Market for Intelligence}, JEP (2026); Oliveira (2026), §5.9.}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{Brasil: mais concentrado que a média global}
+  \vspace{-0.2em}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+      \begin{center}\includegraphics[width=\linewidth]{figs/fig_geo.pdf}\end{center}
+    \column{0.44\textwidth}
+      \num{65,1\%}{do tráfego de assistentes no Brasil vai para um só}
+      \vspace{0.7em}
+
+      \num{4.957}{HHI no Brasil, contra 3.968 global}
+      \vspace{0.7em}
+
+      \num{53 pts}{entre classe A e classes D/E no uso de IA}
+  \end{columns}
+  \fonte{Oliveira (2026), §5.8 e Apêndice B; TIC Domicílios 2025 (CETIC.br).}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{O que levar para a próxima decisão}
+  \vspace{0.6em}
+  \begin{enumerate}\setlength\itemsep{0.55em}
+    \item \textbf{Exija a unidade.} ``Líder de mercado'' sem unidade, mercado e fonte não é informação.
+      Seis empresas diferentes lideram as nove métricas.
+    \item \textbf{Separe preço de volume.} Participação de tokens e de gasto diferem pelo preço
+      (7 a 8$\times$). Usar uma no lugar da outra distorce o \emph{business case}.
+    \item \textbf{Negocie na camada de serviço.} É a única camada desconcentrada:
+      HHI 559, dezoito concorrentes efetivos, maior vendedor com 12,9\%.
+    \item \textbf{Trate inferência como commodity volátil.} Três líderes em treze meses,
+      19,4\% do mercado trocando de mãos por mês. Projete para troca, não para padrão.
+    \item \textbf{Não compre leaderboard.} Capacidade não prediz adoção, e metade dos
+      \emph{patches} aprovados por teste automático seria rejeitada por revisão humana.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+\begin{frame}[plain]
+  \vspace{2.0em}
+  \begin{center}
+    {\Large\textbf{Não existe um mercado de IA.}}\\[0.5em]
+    {\Large\textbf{Existem segmentos --- cada um concentrado, cada um com outro dono.}}\\[1.6em]
+    \sub{Uma afirmação de dominância precisa nomear sua unidade, seu mercado e sua fonte.}\\[2.0em]
+    {\small Rodrigo F. A. P. Oliveira \quad\textbar\quad \texttt{rfapo@cesar.school}}\\[0.4em]
+    {\footnotesize\color{mid} Artigo, dados, código e testes:
+     \texttt{github.com/rfapo/no-universal-ai-dominance}}
+  \end{center}
+\end{frame}
+
+\end{document}

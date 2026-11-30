@@ -22,7 +22,7 @@ PDF     := paper/no-universal-ai-dominance.pdf
 # passed to code/compare_figures.py; verify-strict overrides it with --strict
 FIGCMP  ?=
 
-.PHONY: all analysis validate figures test paper slides verify verify-strict arxiv archive archive-status clean help
+.PHONY: all analysis validate figures test paper slides slides-gestores verify verify-strict arxiv archive archive-status clean help
 .DEFAULT_GOAL := help
 
 all: analysis validate figures test ## run the whole pipeline and the test suite
@@ -40,6 +40,11 @@ figures: ## code/figures.py -> paper/figs/*.{pdf,png}   (~5 s)
 
 test: ## pytest tests/ -- every number in the paper against results.json
 	$(PYTHON) -m pytest tests/ -q
+
+slides-gestores: ## build the Portuguese deck for IT managers
+	@cd paper && tectonic -X compile slides-gestores.tex && \
+	cp slides-gestores.pdf no-universal-ai-dominance-slides-gestores.pdf
+	@echo "wrote paper/no-universal-ai-dominance-slides-gestores.pdf"
 
 slides: ## build the conference deck
 	@cd paper && \
