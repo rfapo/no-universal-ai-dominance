@@ -1,0 +1,86 @@
+# Serves the repository as a static site on GitHub Pages, so the lay-summary
+# blog post and the manuscript PDF have stable public URLs:
+#
+#   https://rfapo.github.io/no-universal-ai-dominance/paper/blog-no-universal-ai-dominance.html
+#   https://rfapo.github.io/no-universal-ai-dominance/paper/no-universal-ai-dominance.pdf
+#
+# The root URL gets a small generated landing page (never committed to the repo).
+
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate the landing page
+        run: |
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>No Universal AI Dominance</title>
+          <style>
+            :root { --bg:#ffffff; --text:#212228; --muted:#61636e; --accent:#4338ca; --border:#e4e4ea; }
+            @media (prefers-color-scheme: dark) {
+              :root { --bg:#101014; --text:#e8e8ec; --muted:#9b9ca8; --accent:#a5b4fc; --border:#2b2b33; }
+            }
+            body { margin:0; background:var(--bg); color:var(--text);
+                   font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+                   font-size:1.125rem; line-height:1.7; }
+            main { max-width:640px; margin:0 auto; padding:4rem 1.25rem; }
+            h1 { font-family:'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif;
+                 font-size:1.9rem; line-height:1.2; margin:0 0 0.6rem; }
+            p.sub { color:var(--muted); font-style:italic; margin:0 0 2rem; }
+            ul { list-style:none; padding:0; }
+            li { border:1px solid var(--border); border-left:5px solid var(--accent);
+                 padding:0.9rem 1.1rem; margin-bottom:0.7rem; }
+            a { color:var(--accent); text-underline-offset:2px; }
+            small { color:var(--muted); }
+          </style>
+          </head>
+          <body>
+          <main>
+            <h1>No Universal AI Dominance</h1>
+            <p class="sub">A multi-dimensional falsification test of vendor, paradigm and origin
+               dominance in global LLM adoption &mdash; Rodrigo F. A. P. Oliveira, CESAR School, 2026.</p>
+            <ul>
+              <li><a href="paper/no-universal-ai-dominance.pdf">The paper (PDF)</a><br>
+                  <small>Manuscript, November 2026.</small></li>
+              <li><a href="paper/blog-no-universal-ai-dominance.html">Resumo leigo em portugu&ecirc;s (blog)</a><br>
+                  <small>Quem est&aacute; ganhando a corrida da IA? Depende do placar que voc&ecirc; olha.</small></li>
+              <li><a href="https://github.com/rfapo/no-universal-ai-dominance">Replication package (GitHub)</a><br>
+                  <small>Every transcribed input, the analysis code, an independent statistical
+                  validation and 77 tests &mdash; reproduces in about 90 seconds.</small></li>
+            </ul>
+          </main>
+          </body>
+          </html>
+          HTML
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
